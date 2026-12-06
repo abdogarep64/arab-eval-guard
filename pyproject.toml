@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arab-eval-guard"
+version = "0.1.0"
+description = "Heuristic Arabic language quality checks"
+requires-python = ">=3.10"
+
+[project.scripts]
+arab-eval-guard = "arab_eval_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
