@@ -1,0 +1,18 @@
+{"id":"eg-chat","dialect":"egyptian","response":"دلوقتي عايز أعرف إزاي أوصل المحطة.","expected":[]}
+{"id":"gulf-chat","dialect":"gulf","response":"الحين تبي نمر عليك ولا ننتظر شوي؟","expected":[]}
+{"id":"lev-chat","dialect":"levantine","response":"هلأ فيني مرق لعندك إذا بدك.","expected":[]}
+{"id":"msa-news","dialect":"msa","response":"ينبغي مراجعة النتيجة قبل اعتمادها.","expected":[]}
+{"id":"no-evidence","dialect":"gulf","response":"شكرا لك","expected":[]}
+{"id":"eg-to-msa","dialect":"egyptian","response":"بناء على ذلك، ينبغي مراجعة المستند حيث يتعين تقديمه غداً.","expected":["POSSIBLE_DIALECT_DRIFT"]}
+{"id":"msa-to-lev","dialect":"msa","response":"شو بدك نعمل هلق؟ فيني ساعدك.","expected":["POSSIBLE_DIALECT_DRIFT"]}
+{"id":"script","response":"راجع الملف 明天","expected":["UNEXPECTED_SCRIPT"]}
+{"id":"latin","response":"راجع implementation documentation","expected":["LATIN_RATIO"]}
+{"id":"token-loop","response":"جهز ملف العرض جهز ملف العرض جهز ملف العرض جهز ملف العرض","expected":["REPETITION"]}
+{"id":"inline-command","response":"شغّل الأمر `python -V` عشان تعرف الإصدار.","dialect":"egyptian","expected":[]}
+{"id":"fenced-command","response":"استخدم المثال التالي\n```python\nprint('你好')\n```","expected":[]}
+{"id":"bidi-open","response":"وصف \u2067العنوان","expected":["UNBALANCED_BIDI"]}
+{"id":"bidi-pair","response":"وصف \u2067العنوان\u2069","expected":[]}
+{"id":"empty","response":"","expected":["NO_ARABIC"]}
+{"id":"punctuation","response":"؟ ، ١٢٣","expected":["NO_ARABIC"]}
+{"id":"word-boundary","response":"راجع ورقة الحسابات المرفقة.","expected":[]}
+{"id":"technical-path","response":"افتح الملف /usr/local/bin/tool واقرأ تعليماته.","expected":[]}
