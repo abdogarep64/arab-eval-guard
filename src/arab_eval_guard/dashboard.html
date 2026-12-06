@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic response audit</title>
+<style>
+:root{font-family:"Source Sans 3",system-ui,sans-serif;color:#152f3c;background:#f6f8f7}
+main{max-width:52rem;margin:5vh auto;padding:1.5rem}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,6vw,3.5rem);margin:.3em 0}
+form,section{background:white;border:1px solid #cbd7d2;border-radius:.6rem;padding:1.5rem;margin:1rem 0}
+label,textarea,button{display:block}label{margin-bottom:.4rem;font-weight:600}select,textarea,button{font:inherit}
+select,textarea{padding:.55rem;border:1px solid #79928f;border-radius:.3rem;margin-bottom:1rem}textarea{width:100%;box-sizing:border-box;resize:vertical}
+button{cursor:pointer;background:#125747;color:white;padding:.65rem 1.2rem;border:0;border-radius:.3rem}
+button:disabled{opacity:.6}p{line-height:1.5}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><h1>Arabic response audit</h1>
+<form id="audit"><label for="dialect">Expected register</label><select id="dialect"><option value="msa">Modern Standard Arabic</option><option value="egyptian">Egyptian</option><option value="gulf">Gulf</option><option value="levantine">Levantine</option></select>
+<label for="response">Model response</label><textarea id="response" dir="auto" lang="ar" maxlength="50000" rows="6" required></textarea><button>Evaluate response</button></form>
+<section id="results" hidden><h2>Audit result</h2><output id="summary" aria-live="polite"></output></section>
+<a href="/docs">REST API documentation</a></main>
+<script>
+const form = document.querySelector('#audit');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  const summary = document.querySelector('#summary');
+  document.querySelector('#results').hidden = false;
+  button.disabled = true;
+  summary.textContent = 'Evaluating…';
+  try {
+    const res = await fetch('/v1/evaluate', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({dialect:document.querySelector('#dialect').value,response:document.querySelector('#response').value})});
+    if (!res.ok) throw new Error('The server could not evaluate this response (HTTP '+res.status+').');
+    const result = await res.json();
+    const markers = Object.entries(result.markers).filter(([,words])=>words.length)
+      .map(([dialect,words])=>dialect+' — '+words.join('، '));
+    summary.textContent = [result.passed?'No flags':'Review suggested','Rule score '+result.score+'/100',
+      'Arabic words '+result.arabic_words,'Latin letters '+(100*result.latin_ratio).toFixed(1)+'%',
+      ...result.flags,...markers].join('\n');
+  } catch (error) {summary.textContent = error.message;}
+  finally {button.disabled = false;}
+});
+</script></html>
